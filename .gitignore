@@ -1,0 +1,17 @@
+*.swf
+*.exe
+*.dll
+*.pyd
+*.lnk
+*.sol
+*.sav
+*.zip
+*.7z
+*.rar
+*.bak
+*.log
+/run/
+/tools/
+/runtime/
+/src_gamefile/
+/src_v261029/

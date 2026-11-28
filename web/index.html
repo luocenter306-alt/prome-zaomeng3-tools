@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Prome · 离线存档工具</title>
+  <link rel="stylesheet" href="prome.css">
+  <script defer src="prome-items.js"></script>
+  <script defer src="prome-save.js"></script>
+  <script defer src="prome.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <svg class="seal" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="3"/><path d="M11 28V11h9a5 5 0 0 1 0 10h-9m7 7h11V11m-5 17v-4"/></svg>
+      <div><strong>Prome</strong><span>离线存档工具</span></div>
+    </div>
+    <button id="open" class="file-button" type="button">打开存档</button>
+    <input id="file" type="file" accept=".sol" hidden>
+  </header>
+  <div class="layout">
+    <aside class="rail" aria-label="存档选择">
+      <div class="rail-title"><h2>存档槽位</h2><span id="slotCount">未打开</span></div>
+      <div id="slots" class="slots"><p>打开存档后可切换角色。</p></div>
+      <div class="rail-note"><b>造梦西游 3 · 离线版</b><p>读取 <code>zmxy3_offline.sol</code>。修改仅保留在当前页面，导出时另存副本。</p></div>
+    </aside>
+    <main class="main" id="main">
+      <div id="status" class="status" role="status" hidden></div>
+      <section id="empty" class="empty" aria-labelledby="emptyTitle">
+        <div class="scroll-mark" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M26 29h39a8 8 0 0 1 8 8v27m-47-35a9 9 0 0 0 0 18h7v21a8 8 0 0 0 8 8h32a9 9 0 0 0 0-18h-8v10M26 29a9 9 0 0 1 9 9v9m9 2h17m-17 9h12"/><path d="M17 20h8m-4-4v8m57 52h8m-4-4v8"/></svg></div>
+        <h1 id="emptyTitle">打开一份本地存档</h1>
+        <p>把游戏的 <code>.sol</code> 文件拖到这里，或从电脑中选择。你可以查看角色和背包，再决定要修改什么。</p>
+        <div class="empty-actions"><button id="openEmpty" class="primary" type="button">选择 .sol 文件</button><button id="demo" type="button">试用示例</button></div>
+        <details><summary>存档文件在哪里？</summary><p>在文件资源管理器地址栏输入 <code>%APPDATA%\Macromedia\Flash Player\#SharedObjects</code>，在其中搜索 <code>zmxy3_offline.sol</code>。正式游戏的文件位于 <code>127.0.0.1\launcher.swf</code> 下。</p></details>
+      </section>
+      <section id="editor" hidden aria-label="存档编辑">
+        <div class="editor-top">
+          <div class="editor-heading"><h1 id="slotTitle"></h1><p id="fileMeta"></p></div>
+          <button id="backup" type="button">下载原档备份</button>
+        </div>
+        <div id="content" hidden>
+          <div class="toolbar">
+            <div class="tabs" id="sections" aria-label="编辑页面">
+              <button type="button" data-section="stats" aria-pressed="true">角色属性</button>
+              <button type="button" data-section="bags" aria-pressed="false">背包物品</button>
+            </div>
+            <label id="playerLabel" hidden>角色 <select id="player"></select></label>
+          </div>
+          <div id="stats" class="editor-section" aria-label="角色属性"></div>
+          <div id="bagSection" class="editor-section" hidden>
+            <div class="bag-controls">
+              <label>分类 <select id="bag"></select></label>
+              <label>搜索 <input id="query" type="search" placeholder="名称或物品编号"></label>
+            </div>
+            <div id="table" class="table-wrap"></div>
+          </div>
+        </div>
+        <p id="emptySlot" class="blank" hidden>这个槽位没有角色。请在游戏中建档，或选择已有存档。</p>
+      </section>
+    </main>
+    <aside class="preview" aria-label="修改预览">
+      <div class="preview-head"><h2>变更册</h2><span id="changeCount">0 项</span></div>
+      <div id="changes" class="change-list"><p class="muted">改动会显示在这里，导出前可以单项撤销。</p></div>
+      <div class="preview-actions">
+        <button id="export" class="primary" type="button" disabled>校验并下载副本</button>
+        <button id="reset" type="button" disabled>撤销全部</button>
+        <p>下载前会重新读取副本，核对每项改动。</p>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
